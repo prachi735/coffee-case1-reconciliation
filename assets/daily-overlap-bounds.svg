@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 500" width="980" height="500" role="img" aria-labelledby="title desc">
+  <title id="title">November 2025 Daily Claims, Recorded Orders and Overlap Bounds</title>
+  <desc id="desc">Line and band chart for November 1 to 30, 2025 showing daily Shopify recorded orders, combined Google and Meta conversion-date claims, Black Friday highlight on November 28, and the daily overlap bounds [L_d, U_d].</desc>
+  <style>
+    .font { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .title { font-size: 20px; font-weight: 700; fill: #0f172a; }
+    .subtitle { font-size: 13px; fill: #475569; }
+    .axis-label { font-size: 12px; fill: #64748b; }
+    .legend-text { font-size: 12px; fill: #334155; }
+    .callout { font-size: 11.5px; font-weight: 600; fill: #92400e; }
+    .callout-sub { font-size: 11px; fill: #78350f; }
+    .footer { font-size: 11.5px; fill: #475569; }
+  </style>
+
+  <!-- Card background -->
+  <rect x="0.5" y="0.5" width="979" height="499" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="40" y="38" class="font title">November 2025 Daily Claims, Recorded Orders &amp; Overlap Bounds</text>
+  <text x="40" y="59" class="font subtitle">Conversion-date claims (Google + Meta) vs. Shopify recorded orders (S_d), with daily feasible overlap [L_d, U_d]</text>
+
+  <!-- Legend -->
+  <g class="font legend-text">
+    <line x1="40" y1="84" x2="64" y2="84" stroke="#0f172a" stroke-width="2.6"/>
+    <circle cx="52" cy="84" r="3" fill="#0f172a"/>
+    <text x="72" y="88">Shopify recorded orders (S = 909)</text>
+
+    <line x1="290" y1="84" x2="314" y2="84" stroke="#ea580c" stroke-width="2.4"/>
+    <circle cx="302" cy="84" r="3" fill="#ea580c"/>
+    <text x="322" y="88">Google + Meta conv.-date claims (G + M = 897)</text>
+
+    <rect x="615" y="77" width="16" height="14" rx="2" fill="#0ea5e9" fill-opacity="0.22" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="3 2"/>
+    <text x="639" y="88">Daily overlap bounds [L, U] = [46, 331]</text>
+  </g>
+
+  <!-- Black Friday highlight column (Nov 28, x = 863) -->
+  <rect x="849" y="110" width="28" height="280" fill="#fef3c7" fill-opacity="0.75"/>
+  <line x1="863" y1="110" x2="863" y2="390" stroke="#d97706" stroke-width="1" stroke-dasharray="4 3"/>
+
+  <!-- Horizontal gridlines (y = 390 - 4 * val) -->
+  <g stroke="#e2e8f0" stroke-width="1">
+    <line x1="72" y1="110" x2="935" y2="110"/>
+    <line x1="72" y1="150" x2="935" y2="150"/>
+    <line x1="72" y1="190" x2="935" y2="190"/>
+    <line x1="72" y1="230" x2="935" y2="230"/>
+    <line x1="72" y1="270" x2="935" y2="270"/>
+    <line x1="72" y1="310" x2="935" y2="310"/>
+    <line x1="72" y1="350" x2="935" y2="350"/>
+  </g>
+  <line x1="72" y1="390" x2="935" y2="390" stroke="#64748b" stroke-width="1.4"/>
+
+  <!-- Y-axis ticks & labels -->
+  <g class="font axis-label" text-anchor="end">
+    <text x="64" y="114">70</text>
+    <text x="64" y="154">60</text>
+    <text x="64" y="194">50</text>
+    <text x="64" y="234">40</text>
+    <text x="64" y="274">30</text>
+    <text x="64" y="314">20</text>
+    <text x="64" y="354">10</text>
+    <text x="64" y="394">0</text>
+  </g>
+  <text x="26" y="250" class="font axis-label" text-anchor="middle" transform="rotate(-90 26 250)">Orders / Claims per day</text>
+
+  <!-- X-axis day tick marks and labels (x = 80 + (d-1)*29) -->
+  <g class="font axis-label" text-anchor="middle">
+    <line x1="80" y1="390" x2="80" y2="396" stroke="#64748b"/>
+    <text x="80" y="413">Nov 1</text>
+
+    <line x1="196" y1="390" x2="196" y2="396" stroke="#64748b"/>
+    <text x="196" y="413">Nov 5</text>
+
+    <line x1="341" y1="390" x2="341" y2="396" stroke="#64748b"/>
+    <text x="341" y="413">Nov 10</text>
+
+    <line x1="486" y1="390" x2="486" y2="396" stroke="#64748b"/>
+    <text x="486" y="413">Nov 15</text>
+
+    <line x1="631" y1="390" x2="631" y2="396" stroke="#64748b"/>
+    <text x="631" y="413">Nov 20</text>
+
+    <line x1="776" y1="390" x2="776" y2="396" stroke="#64748b"/>
+    <text x="776" y="413">Nov 25</text>
+
+    <line x1="863" y1="390" x2="863" y2="396" stroke="#d97706" stroke-width="1.5"/>
+    <text x="863" y="413" fill="#92400e" font-weight="600">Nov 28</text>
+
+    <line x1="921" y1="390" x2="921" y2="396" stroke="#64748b"/>
+    <text x="921" y="413">Nov 30</text>
+  </g>
+
+  <!-- Shaded daily overlap band [L_d, U_d] -->
+  <polygon
+    fill="#0ea5e9"
+    fill-opacity="0.20"
+    points="80,354 109,342 138,346 167,354 196,374 225,350 254,334 283,350 312,346 341,342 370,354 399,334 428,358 457,330 486,370 515,342 544,362 573,334 602,354 631,334 660,362 689,342 718,350 747,350 776,350 805,366 834,322 863,318 892,322 921,330 921,390 892,390 863,390 834,374 805,390 776,374 747,382 718,390 689,386 660,390 631,374 602,390 573,370 544,390 515,378 486,390 457,366 428,390 399,390 370,390 341,374 312,374 283,390 254,382 225,378 196,390 167,386 138,390 109,378 80,390"/>
+
+  <!-- Upper bound U_d -->
+  <polyline
+    fill="none"
+    stroke="#0284c7"
+    stroke-width="1.6"
+    stroke-dasharray="4 3"
+    points="80,354 109,342 138,346 167,354 196,374 225,350 254,334 283,350 312,346 341,342 370,354 399,334 428,358 457,330 486,370 515,342 544,362 573,334 602,354 631,334 660,362 689,342 718,350 747,350 776,350 805,366 834,322 863,318 892,322 921,330"/>
+
+  <!-- Lower bound L_d -->
+  <polyline
+    fill="none"
+    stroke="#0369a1"
+    stroke-width="1.6"
+    points="80,390 109,378 138,390 167,386 196,390 225,378 254,382 283,390 312,374 341,374 370,390 399,390 428,390 457,366 486,390 515,378 544,390 573,370 602,390 631,374 660,390 689,386 718,390 747,382 776,374 805,390 834,374 863,390 892,390 921,390"/>
+
+  <!-- Google + Meta conversion-date claims (g_d + m_d) -->
+  <polyline
+    fill="none"
+    stroke="#ea580c"
+    stroke-width="2.3"
+    points="80,290 109,274 138,282 167,282 196,334 225,274 254,262 283,286 312,278 341,270 370,302 399,274 428,310 457,234 486,334 515,270 544,306 573,258 602,270 631,258 660,282 689,278 718,294 747,246 776,258 805,294 834,246 863,142 892,206 921,218"/>
+
+  <!-- Shopify recorded orders (S_d) -->
+  <polyline
+    fill="none"
+    stroke="#0f172a"
+    stroke-width="2.6"
+    points="80,286 109,286 138,262 167,286 196,298 225,286 254,270 283,266 312,294 341,286 370,278 399,266 428,294 457,258 486,294 515,282 544,294 573,278 602,254 631,274 660,278 689,282 718,286 747,254 776,274 805,290 834,262 863,134 892,206 921,206"/>
+
+  <!-- Markers for Shopify recorded orders -->
+  <g fill="#0f172a">
+    <circle cx="80" cy="286" r="2.8"/><circle cx="109" cy="286" r="2.8"/><circle cx="138" cy="262" r="2.8"/>
+    <circle cx="167" cy="286" r="2.8"/><circle cx="196" cy="298" r="2.8"/><circle cx="225" cy="286" r="2.8"/>
+    <circle cx="254" cy="270" r="2.8"/><circle cx="283" cy="266" r="2.8"/><circle cx="312" cy="294" r="2.8"/>
+    <circle cx="341" cy="286" r="2.8"/><circle cx="370" cy="278" r="2.8"/><circle cx="399" cy="266" r="2.8"/>
+    <circle cx="428" cy="294" r="2.8"/><circle cx="457" cy="258" r="2.8"/><circle cx="486" cy="294" r="2.8"/>
+    <circle cx="515" cy="282" r="2.8"/><circle cx="544" cy="294" r="2.8"/><circle cx="573" cy="278" r="2.8"/>
+    <circle cx="602" cy="254" r="2.8"/><circle cx="631" cy="274" r="2.8"/><circle cx="660" cy="278" r="2.8"/>
+    <circle cx="689" cy="282" r="2.8"/><circle cx="718" cy="286" r="2.8"/><circle cx="747" cy="254" r="2.8"/>
+    <circle cx="776" cy="274" r="2.8"/><circle cx="805" cy="290" r="2.8"/><circle cx="834" cy="262" r="2.8"/>
+    <circle cx="863" cy="134" r="3.8"/><circle cx="892" cy="206" r="2.8"/><circle cx="921" cy="206" r="2.8"/>
+  </g>
+
+  <!-- Markers for Platform claims -->
+  <g fill="#ea580c">
+    <circle cx="80" cy="290" r="2.5"/><circle cx="109" cy="274" r="2.5"/><circle cx="138" cy="282" r="2.5"/>
+    <circle cx="167" cy="282" r="2.5"/><circle cx="196" cy="334" r="2.5"/><circle cx="225" cy="274" r="2.5"/>
+    <circle cx="254" cy="262" r="2.5"/><circle cx="283" cy="286" r="2.5"/><circle cx="312" cy="278" r="2.5"/>
+    <circle cx="341" cy="270" r="2.5"/><circle cx="370" cy="302" r="2.5"/><circle cx="399" cy="274" r="2.5"/>
+    <circle cx="428" cy="310" r="2.5"/><circle cx="457" cy="234" r="2.5"/><circle cx="486" cy="334" r="2.5"/>
+    <circle cx="515" cy="270" r="2.5"/><circle cx="544" cy="306" r="2.5"/><circle cx="573" cy="258" r="2.5"/>
+    <circle cx="602" cy="270" r="2.5"/><circle cx="631" cy="258" r="2.5"/><circle cx="660" cy="282" r="2.5"/>
+    <circle cx="689" cy="278" r="2.5"/><circle cx="718" cy="294" r="2.5"/><circle cx="747" cy="246" r="2.5"/>
+    <circle cx="776" cy="258" r="2.5"/><circle cx="805" cy="294" r="2.5"/><circle cx="834" cy="246" r="2.5"/>
+    <circle cx="863" cy="142" r="3.4"/><circle cx="892" cy="206" r="2.5"/><circle cx="921" cy="218" r="2.5"/>
+  </g>
+
+  <!-- Black Friday annotation -->
+  <g class="font" text-anchor="end">
+    <text x="842" y="128" class="callout">Black Friday (Nov 28)</text>
+    <text x="842" y="144" class="callout-sub">64 recorded · 62 claims · bounds [0, 18]</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="40" y1="452" x2="935" y2="452" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="40" y="473" class="font footer">Monthly totals (Nov 1–30, America/New_York): Recorded = 909 · Booked = 790 · Google = 564 · Meta = 333 · Run A overlap = 205, Run B = 234 (both inside [46, 331]).</text>
+</svg>

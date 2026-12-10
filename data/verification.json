@@ -1,0 +1,19 @@
+{
+  "seed": 202511,
+  "coverage": [
+    "2025-10-18",
+    "2025-12-14"
+  ],
+  "timezone": "America/New_York",
+  "cutoff": "2025-12-14T23:59:59-05:00",
+  "identical_exports_sha256": {
+    "ga4_purchase_events.csv": "7afc34b6f208be7e63933e83eaf3c3ec0288f6f1c9388a6c604fb69c2ee2e5c9",
+    "google_ads.csv": "d52502123499473db1d8f66fc273115709c624dd2daddd15607975c6c52923cd",
+    "meta_conversion.csv": "69e470dccd34e1795ad72206faf4331245f821505d39bd97b62992fc76edd40e",
+    "meta_impression.csv": "a8d5d1d6670610263e81d1ae7cc9ae37f04abc4006819f71fcc7f478f85e72cd",
+    "shopify_orders.csv": "c006e5b43e27180ed6ad16faec8cad61f74d78eb1790859874ea0a66a7297ada"
+  },
+  "overlap_check": "different hidden counts verified",
+  "claim_windows_and_daily_population": "passed",
+  "reconciliation": "passed"
+}

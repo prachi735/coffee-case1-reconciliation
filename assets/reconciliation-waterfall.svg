@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460" role="img" aria-labelledby="title desc">
+  <title id="title">November 2025 Purchase Reconciliation Waterfall</title>
+  <desc id="desc">Waterfall chart bridging the Raw Gap (+37) through Date-Basis Shift (-49) and Eligibility Exclusions (+119) to the Aligned Gap (+107).</desc>
+  <style>
+    .font { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .title { font-size: 20px; font-weight: 700; fill: #0f172a; }
+    .subtitle { font-size: 13px; fill: #475569; }
+    .axis-label { font-size: 12px; fill: #64748b; }
+    .bar-title { font-size: 13px; font-weight: 600; fill: #0f172a; }
+    .bar-sub { font-size: 11px; fill: #475569; }
+    .val-pos { font-size: 15px; font-weight: 700; fill: #0f172a; }
+    .val-neg { font-size: 15px; font-weight: 700; fill: #b91c1c; }
+    .val-add { font-size: 15px; font-weight: 700; fill: #0369a1; }
+    .footer { font-size: 11.5px; fill: #475569; }
+    .legend-text { font-size: 12px; fill: #334155; }
+  </style>
+
+  <!-- Card background -->
+  <rect x="0.5" y="0.5" width="919" height="459" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="40" y="38" class="font title">November 2025 Purchase Reconciliation Waterfall</text>
+  <text x="40" y="59" class="font subtitle">Modest raw gap (+37) masks two larger opposing effects: date-basis shift (-49) and finance exclusions (+119)</text>
+
+  <!-- Legend -->
+  <rect x="40" y="75" width="12" height="12" rx="2" fill="#334155"/>
+  <text x="58" y="85" class="font legend-text">Gap total</text>
+  <rect x="145" y="75" width="12" height="12" rx="2" fill="#dc2626"/>
+  <text x="163" y="85" class="font legend-text">Negative adjustment (date shift)</text>
+  <rect x="380" y="75" width="12" height="12" rx="2" fill="#0284c7"/>
+  <text x="398" y="85" class="font legend-text">Positive adjustment (eligibility exclusions)</text>
+
+  <!-- Gridlines (y = 362 - (val + 40) * 1.4) -->
+  <g stroke="#e2e8f0" stroke-width="1">
+    <line x1="88" y1="110" x2="880" y2="110"/>
+    <line x1="88" y1="138" x2="880" y2="138"/>
+    <line x1="88" y1="166" x2="880" y2="166"/>
+    <line x1="88" y1="194" x2="880" y2="194"/>
+    <line x1="88" y1="222" x2="880" y2="222"/>
+    <line x1="88" y1="250" x2="880" y2="250"/>
+    <line x1="88" y1="278" x2="880" y2="278"/>
+    <line x1="88" y1="334" x2="880" y2="334"/>
+    <line x1="88" y1="362" x2="880" y2="362"/>
+  </g>
+  <!-- Zero baseline -->
+  <line x1="88" y1="306" x2="880" y2="306" stroke="#64748b" stroke-width="1.5"/>
+
+  <!-- Y-axis labels -->
+  <g class="font axis-label" text-anchor="end">
+    <text x="78" y="114">+140</text>
+    <text x="78" y="142">+120</text>
+    <text x="78" y="170">+100</text>
+    <text x="78" y="198">+80</text>
+    <text x="78" y="226">+60</text>
+    <text x="78" y="254">+40</text>
+    <text x="78" y="282">+20</text>
+    <text x="78" y="310">0</text>
+    <text x="78" y="338">-20</text>
+    <text x="78" y="366">-40</text>
+  </g>
+  <text x="26" y="236" class="font axis-label" text-anchor="middle" transform="rotate(-90 26 236)">Excess claims over orders</text>
+
+  <!-- Waterfall connector lines -->
+  <g stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4">
+    <line x1="265" y1="254.2" x2="345" y2="254.2"/>
+    <line x1="455" y1="322.8" x2="535" y2="322.8"/>
+    <line x1="645" y1="156.2" x2="725" y2="156.2"/>
+  </g>
+
+  <!-- Bar 1: Raw Gap (+37) from 0 (306.0) to +37 (254.2) -->
+  <rect x="155" y="254.2" width="110" height="51.8" rx="4" fill="#334155"/>
+  <text x="210" y="244" class="font val-pos" text-anchor="middle">+37</text>
+
+  <!-- Bar 2: Date-Basis Shift (-49) from +37 (254.2) down to -12 (322.8) -->
+  <rect x="345" y="254.2" width="110" height="68.6" rx="4" fill="#dc2626"/>
+  <text x="400" y="343" class="font val-neg" text-anchor="middle">-49</text>
+  <text x="400" y="244" class="font bar-sub" text-anchor="middle">Subtotal after X: -12</text>
+
+  <!-- Bar 3: Eligibility Exclusions (+119) from -12 (322.8) up to +107 (156.2) -->
+  <rect x="535" y="156.2" width="110" height="166.6" rx="4" fill="#0284c7"/>
+  <text x="590" y="146" class="font val-add" text-anchor="middle">+119</text>
+
+  <!-- Bar 4: Aligned Gap (+107) from 0 (306.0) to +107 (156.2) -->
+  <rect x="725" y="156.2" width="110" height="149.8" rx="4" fill="#0f172a"/>
+  <text x="780" y="146" class="font val-pos" text-anchor="middle">+107</text>
+
+  <!-- X-axis category labels -->
+  <g class="font" text-anchor="middle">
+    <text x="210" y="384" class="bar-title">Raw Gap</text>
+    <text x="210" y="400" class="bar-sub">946 claims - 909 recorded</text>
+
+    <text x="400" y="384" class="bar-title">Date-Basis Shift (X)</text>
+    <text x="400" y="400" class="bar-sub">Google -31, Meta -18</text>
+
+    <text x="590" y="384" class="bar-title">Eligibility Rules (Y)</text>
+    <text x="590" y="400" class="bar-sub">21 test + 29 unpaid + 69 early cancel</text>
+
+    <text x="780" y="384" class="bar-title">Aligned Gap</text>
+    <text x="780" y="400" class="bar-sub">897 claims - 790 booked</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="40" y1="422" x2="880" y2="422" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="40" y="443" class="font footer">Reconciliation identity: Raw gap (+37) + Date-basis shift (-49) + Eligibility adjustment (+119) = Aligned gap (+107). Month-end flows: +97 inflow, -146 outflow.</text>
+</svg>

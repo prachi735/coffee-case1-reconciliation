@@ -1,0 +1,175 @@
+Day,Campaign,Conversions,Conversions (by conv. time)
+2025-10-18,Brand search,3,4
+2025-10-18,Non-brand search,6,2
+2025-10-18,Shopping,4,5
+2025-10-19,Brand search,3,4
+2025-10-19,Non-brand search,7,5
+2025-10-19,Shopping,6,3
+2025-10-20,Brand search,5,5
+2025-10-20,Non-brand search,7,6
+2025-10-20,Shopping,6,8
+2025-10-21,Brand search,3,3
+2025-10-21,Non-brand search,2,5
+2025-10-21,Shopping,6,2
+2025-10-22,Brand search,7,6
+2025-10-22,Non-brand search,5,7
+2025-10-22,Shopping,4,8
+2025-10-23,Brand search,7,4
+2025-10-23,Non-brand search,3,7
+2025-10-23,Shopping,9,11
+2025-10-24,Brand search,6,2
+2025-10-24,Non-brand search,9,7
+2025-10-24,Shopping,6,6
+2025-10-25,Brand search,8,7
+2025-10-25,Non-brand search,6,7
+2025-10-25,Shopping,8,5
+2025-10-26,Brand search,8,5
+2025-10-26,Non-brand search,8,2
+2025-10-26,Shopping,7,11
+2025-10-27,Brand search,4,2
+2025-10-27,Non-brand search,6,5
+2025-10-27,Shopping,7,4
+2025-10-28,Brand search,8,9
+2025-10-28,Non-brand search,1,4
+2025-10-28,Shopping,5,7
+2025-10-29,Brand search,4,7
+2025-10-29,Non-brand search,4,4
+2025-10-29,Shopping,6,3
+2025-10-30,Brand search,5,7
+2025-10-30,Non-brand search,8,6
+2025-10-30,Shopping,3,6
+2025-10-31,Brand search,8,6
+2025-10-31,Non-brand search,6,8
+2025-10-31,Shopping,13,5
+2025-11-01,Brand search,4,5
+2025-11-01,Non-brand search,2,5
+2025-11-01,Shopping,5,6
+2025-11-02,Brand search,7,6
+2025-11-02,Non-brand search,7,6
+2025-11-02,Shopping,3,5
+2025-11-03,Brand search,5,6
+2025-11-03,Non-brand search,9,8
+2025-11-03,Shopping,2,2
+2025-11-04,Brand search,4,6
+2025-11-04,Non-brand search,3,4
+2025-11-04,Shopping,7,8
+2025-11-05,Brand search,4,5
+2025-11-05,Non-brand search,7,1
+2025-11-05,Shopping,8,4
+2025-11-06,Brand search,3,5
+2025-11-06,Non-brand search,7,6
+2025-11-06,Shopping,5,8
+2025-11-07,Brand search,6,7
+2025-11-07,Non-brand search,5,6
+2025-11-07,Shopping,5,5
+2025-11-08,Brand search,4,7
+2025-11-08,Non-brand search,5,6
+2025-11-08,Shopping,4,3
+2025-11-09,Brand search,5,4
+2025-11-09,Non-brand search,5,9
+2025-11-09,Shopping,8,4
+2025-11-10,Brand search,0,3
+2025-11-10,Non-brand search,5,6
+2025-11-10,Shopping,4,9
+2025-11-11,Brand search,5,3
+2025-11-11,Non-brand search,3,5
+2025-11-11,Shopping,10,5
+2025-11-12,Brand search,6,2
+2025-11-12,Non-brand search,10,3
+2025-11-12,Shopping,5,10
+2025-11-13,Brand search,3,4
+2025-11-13,Non-brand search,4,3
+2025-11-13,Shopping,4,5
+2025-11-14,Brand search,8,8
+2025-11-14,Non-brand search,7,7
+2025-11-14,Shopping,4,9
+2025-11-15,Brand search,9,5
+2025-11-15,Non-brand search,6,2
+2025-11-15,Shopping,2,2
+2025-11-16,Brand search,4,5
+2025-11-16,Non-brand search,5,7
+2025-11-16,Shopping,4,6
+2025-11-17,Brand search,7,3
+2025-11-17,Non-brand search,10,7
+2025-11-17,Shopping,9,4
+2025-11-18,Brand search,6,5
+2025-11-18,Non-brand search,6,8
+2025-11-18,Shopping,2,6
+2025-11-19,Brand search,5,7
+2025-11-19,Non-brand search,5,8
+2025-11-19,Shopping,9,6
+2025-11-20,Brand search,7,9
+2025-11-20,Non-brand search,7,3
+2025-11-20,Shopping,12,7
+2025-11-21,Brand search,8,6
+2025-11-21,Non-brand search,4,6
+2025-11-21,Shopping,8,8
+2025-11-22,Brand search,7,6
+2025-11-22,Non-brand search,4,4
+2025-11-22,Shopping,7,6
+2025-11-23,Brand search,3,3
+2025-11-23,Non-brand search,3,2
+2025-11-23,Shopping,7,9
+2025-11-24,Brand search,8,7
+2025-11-24,Non-brand search,6,7
+2025-11-24,Shopping,12,12
+2025-11-25,Brand search,6,7
+2025-11-25,Non-brand search,6,8
+2025-11-25,Shopping,5,8
+2025-11-26,Brand search,9,7
+2025-11-26,Non-brand search,9,5
+2025-11-26,Shopping,13,6
+2025-11-27,Brand search,5,4
+2025-11-27,Non-brand search,7,6
+2025-11-27,Shopping,9,7
+2025-11-28,Brand search,29,16
+2025-11-28,Non-brand search,30,16
+2025-11-28,Shopping,15,12
+2025-11-29,Brand search,5,10
+2025-11-29,Non-brand search,11,8
+2025-11-29,Shopping,7,11
+2025-11-30,Brand search,2,6
+2025-11-30,Non-brand search,11,12
+2025-11-30,Shopping,7,10
+2025-12-01,Brand search,7,9
+2025-12-01,Non-brand search,4,13
+2025-12-01,Shopping,6,8
+2025-12-02,Brand search,2,8
+2025-12-02,Non-brand search,5,7
+2025-12-02,Shopping,6,5
+2025-12-03,Brand search,4,5
+2025-12-03,Non-brand search,6,10
+2025-12-03,Shopping,4,4
+2025-12-04,Brand search,2,4
+2025-12-04,Non-brand search,6,9
+2025-12-04,Shopping,7,7
+2025-12-05,Brand search,3,2
+2025-12-05,Non-brand search,4,5
+2025-12-05,Shopping,4,9
+2025-12-06,Brand search,3,8
+2025-12-06,Non-brand search,4,4
+2025-12-06,Shopping,5,1
+2025-12-07,Brand search,4,4
+2025-12-07,Non-brand search,2,4
+2025-12-07,Shopping,7,6
+2025-12-08,Brand search,4,6
+2025-12-08,Non-brand search,5,7
+2025-12-08,Shopping,5,10
+2025-12-09,Brand search,5,9
+2025-12-09,Non-brand search,3,6
+2025-12-09,Shopping,3,5
+2025-12-10,Brand search,3,5
+2025-12-10,Non-brand search,5,5
+2025-12-10,Shopping,1,6
+2025-12-11,Brand search,0,2
+2025-12-11,Non-brand search,3,12
+2025-12-11,Shopping,2,5
+2025-12-12,Brand search,4,6
+2025-12-12,Non-brand search,5,8
+2025-12-12,Shopping,2,8
+2025-12-13,Brand search,3,2
+2025-12-13,Non-brand search,5,7
+2025-12-13,Shopping,1,3
+2025-12-14,Brand search,0,8
+2025-12-14,Non-brand search,0,5
+2025-12-14,Shopping,3,7
