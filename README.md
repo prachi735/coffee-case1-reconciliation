@@ -1,5 +1,7 @@
 # Coffee Brand Purchase Reconciliation (Case 1)
 
+[![Verify Case 1 Reconciliation](https://github.com/prachi735/coffee-case1-reconciliation/actions/workflows/verify.yml/badge.svg)](https://github.com/prachi735/coffee-case1-reconciliation/actions/workflows/verify.yml)
+
 **How should a direct-to-consumer retailer report November orders when Google Ads, Meta, and Shopify show different counts?**  
 In November 2025 (`America/New_York`), Google Ads and Meta reported **946** purchases while Shopify recorded **909** orders—a modest **+37** raw gap. That headline gap hides two larger opposing effects: aligning reporting dates shifts platform claims down by **-49** (to **897**), while applying finance's booked-order eligibility exclusions shifts the benchmark down by **119** (to **790**), widening the aligned gap to **+107**.
 
