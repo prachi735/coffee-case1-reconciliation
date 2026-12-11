@@ -62,7 +62,9 @@ def verify(root: Path, manifest_path: Path | None = None) -> None:
                 f"insert into {table} values ({values})",
                 ([row[name] for name in fields] for row in csv.DictReader(f)),
             )
-    sql = (Path(__file__).resolve().parent / "sql" / "reconciliation.sql").read_text(encoding="utf-8")
+    sql_dir = Path(__file__).resolve().parent / "sql"
+    db.executescript((sql_dir / "order_classification.sql").read_text(encoding="utf-8"))
+    sql = (sql_dir / "reconciliation.sql").read_text(encoding="utf-8")
     recorded, booked, raw, aligned, x, y, lower, upper = db.execute(sql).fetchone()
     db.close()
     if raw + x + y != aligned:

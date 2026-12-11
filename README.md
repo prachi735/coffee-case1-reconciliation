@@ -2,50 +2,71 @@
 
 [![Verify Case 1 Reconciliation](https://github.com/prachi735/coffee-case1-reconciliation/actions/workflows/verify.yml/badge.svg)](https://github.com/prachi735/coffee-case1-reconciliation/actions/workflows/verify.yml)
 
-**How should a direct-to-consumer retailer report November orders when Google Ads, Meta, and Shopify show different counts?**  
-In November 2025 (`America/New_York`), Google Ads and Meta reported **946** purchases while Shopify recorded **909** orders—a modest **+37** raw gap. That headline gap hides two larger opposing effects: aligning reporting dates shifts platform claims down by **-49** (to **897**), while applying finance's booked-order eligibility exclusions shifts the benchmark down by **119** (to **790**), widening the aligned gap to **+107**.
+**How should a direct-to-consumer store report monthly orders when Google Ads, Meta, and Shopify disagree?**
 
-## Key Findings
+In November 2025, Google Ads and Meta reported **946** purchases while Shopify recorded **909** orders—a small **+37** raw gap. That headline figure hides two larger opposing shifts:
 
-- **Number to report:** **790** booked orders (`$20,218.80` gross booked value), after sequentially excluding **21** test orders, **29** unpaid orders, and **69** early cancellations (within 24 elapsed hours and before fulfilment). **24** later cancellations and **69** refunded booked orders (`$1,635.00`) are disclosed separately, not netted out.
-- **Date shift vs. eligibility exclusions:** Moving Google (`595` → `564`) and Meta (`351` → `333`) to conversion time reduces claims by **-49**; excluding non-booked orders reduces the Shopify comparison count by **119** (`909` → `790`), reconciling `+37 + (-49) + 119 = +107`.
-- **GA4 first-party diagnostic:** GA4 captured **811** November purchase events against **880** paid orders (**92.2%** capture), with **37** blank `transaction_id` values and **774** matched orders (**690** booked, **20** test, **64** early cancellations)—confirming pixels fire on excluded orders while missing some valid ones.
-- **Unidentifiable cross-platform overlap:** Daily aggregate exports cannot isolate order-level duplication; across the **909** recorded orders, feasible overlap lies in **[46, 331]**.
+1. **Aligning reporting dates lowers ad claims by 49** (from `946` to `897`)—leaving aligned platform claims **12 below** Shopify recorded orders.
+2. **Applying finance's booked-order exclusions removes 119 non-booked orders** (`21` test orders, `29` unpaid checkouts, and `69` early cancellations within 24 hours and before fulfilment), reducing the Shopify benchmark from `909` to **790** and widening excess claims to **+107**.
 
-## Raw-to-Aligned Reconciliation Summary
+## Bottom-Line Answer & Decision
 
-| Measure | As Reported | After Alignment | Delta |
-| --- | --: | --: | --: |
-| Google purchase claims | `595` (click date) | `564` (conv. time) | `-31` |
-| Meta purchase claims | `351` (impression time) | `333` (conv. time) | `-18` |
-| **Combined platform claims** | **`946`** | **`897`** | **`-49` ($X$)** |
-| **Shopify orders** | **`909` recorded** | **`790` booked** | **`-119` ($Y = +119$ on gap)** |
-| **Excess claims over orders** | **`+37` (raw gap)** | **`+107` (aligned gap)** | **`+70` net (`-49 + 119`)** |
+- **Report `790` booked orders** (`$20,218.80` booked order value, after discounts and before refunds). **24** later cancellations and **69** refunded booked orders (`$1,635.00`) are disclosed on separate lines rather than netted out.
+- **Distinct orders credited by ads:** Between **46** and **331** orders overlapped between Google and Meta—meaning between **566** and **851** distinct orders were credited by at least one platform (`897` aligned claims minus the overlap).
+- **Budget decision:** Do not reallocate ad spend from daily platform exports alone. Request order-level platform claims to resolve cross-channel overlap, and run a holdout test to measure incremental lift.
 
 ![November 2025 Purchase Reconciliation Waterfall](assets/reconciliation-waterfall.svg)
 
+## What I Would Do for Your Store
+
+- **Create one finance-approved source of truth:** Reconcile Shopify, GA4, Google Ads, and Meta exports into an auditable booked-order and net-value ledger with explicit exclusion rules.
+- **Isolate timing, eligibility, and tracking gaps:** Separate click/impression date-basis shifts from test/unpaid/early-cancel exclusions and pixel capture loss before leadership makes reporting or spend decisions.
+- **Deliver repeatable SQL and automated checks:** Hand over standalone SQL queries, clear executive visuals, and a verification suite so your monthly close runs reproducibly.
+
+## Raw-to-Aligned Reconciliation Summary
+
+| Measure | As Reported | After Alignment | Change | Impact on Gap |
+| --- | --: | --: | --: | --: |
+| Google purchase claims | `595` (click date) | `564` (conv. time) | `-31` | `-31` |
+| Meta purchase claims | `351` (impression time) | `333` (conv. time) | `-18` | `-18` |
+| **Combined platform claims** | **`946`** | **`897`** | **`-49`** | **`-49`** |
+| **Shopify orders** | **`909` recorded** | **`790` booked** | **`-119` orders** | **`+119`** |
+| **Excess claims over orders** | **`+37` (raw gap)** | **`+107` (aligned gap)** | **`+70` net** | **`-49 + 119 = +70`** |
+
+## First-Party GA4 Diagnostic & Daily Overlap Bounds
+
+- **GA4 pixel capture (`92.2%`):** GA4 captured **811** November purchase events against **880** paid orders, with **37** blank `transaction_id` values and **774** matched orders (**690** booked, **20** test, and **64** early cancellations)—confirming first-party pixels miss ~7.8% of paid orders while firing on excluded checkouts.
+- **Why overlap stays a range (`[46, 331]`):** Daily aggregate exports cannot identify order-level duplication. Evaluating daily bounds against all `909` recorded orders yields `[46, 331]` (a paid-orders sensitivity check against the `880` paid orders tightens the lower bound to `59`, noted in the memo appendix).
+
 ![November 2025 Daily Claims, Recorded Orders and Overlap Bounds](assets/daily-overlap-bounds.svg)
 
-## Dual-History Proof: Why `[46, 331]` Is Defensible and Point Estimates Are Not
+---
 
-The synthetic generator (`generate.py`, seed `202511`) constructs **two distinct hidden attribution histories**—**Run A** (`overlap = 205`) and **Run B** (`overlap = 234`)—that produce **byte-for-byte identical** analyst CSVs across all five exports (`shopify_orders.csv`, `google_ads.csv`, `meta_impression.csv`, `meta_conversion.csv`, `ga4_purchase_events.csv`). Both true overlaps fall inside the SQLite-derived bounds `[46, 331]`, proving why aggregate daily exports justify the interval `[46, 331]` without ever supporting a single overlap number or channel-budget reallocation without a holdout test.
+## Verification & Dual-History Proof
+
+To prove that daily exports cannot justify a single overlap point estimate, the deterministic generator (`generate.py`, seed `202511`) builds **two distinct hidden attribution histories**—**Run A** (`overlap = 59`) and **Run B** (`overlap = 331`)—that produce **byte-for-byte identical** CSVs across all five analyst exports (`data/verification.json` SHA-256 checksums). That **272-order** swing spans nearly the full SQL-derived `[46, 331]` interval without changing a single byte visible to the analyst.
+
+See [report/scoring-notes.md](report/scoring-notes.md) for the full hidden-key comparison, boundary flow decomposition (`+97` inflow, `-146` outflow), and the dated process note on the Case 1 freeze commit history (`7e185b4`).
 
 ## Repository Artifacts
 
 | Artifact | Purpose |
 | --- | --- |
-| [Client memo](report/client-memo.md) | Frozen one-page executive audit memo grounded strictly in the Evidence Table. |
-| [Scoring notes](report/scoring-notes.md) | Post-freeze audit scoring the memo against Run A (`205`) and Run B (`234`) hidden keys and Evidence Table rules. |
-| [Case 1 specification](docs/case-1-spec.md) | Frozen booked-order definition, attribution windows, memo outline, and Evidence Table. |
+| [Client memo](report/client-memo.md) | One-page executive audit memo grounded strictly in the Evidence Table, with technical appendix. |
+| [Scoring notes](report/scoring-notes.md) | Post-freeze audit scoring the memo against Run A (`59`) and Run B (`331`) hidden keys and Evidence Table rules. |
+| [Case 1 specification](docs/case-1-spec.md) | Booked-order definition, attribution windows, memo outline, and Evidence Table. |
 | [Data dictionary](docs/data-dictionary.md) | Grain, reporting rules, v1 simulation notes, and public platform documentation links. |
-| [Portfolio roadmap](docs/roadmap.md) | Roadmap for Cases 1–3 and Case 1 v1.1 data-realism enhancements. |
-| [Reconciliation SQL](sql/reconciliation.sql) | Core SQLite query with `Id` deduplication, recursive Nov date spine, and Meta purchase filtering. |
-| [Memo metrics SQL](sql/memo_metrics.sql) | Standalone SQLite query computing all client-memo counts, exclusions, and USD totals. |
+| [Portfolio roadmap](docs/roadmap.md) | Schedule and scope for Cases 1–3 and Case 1 v1.1 data-realism enhancements. |
+| [Shared SQL classification view](sql/order_classification.sql) | Shared `classified_orders` temp view for `Id` deduplication and sequential booked-order exclusions. |
+| [Reconciliation SQL](sql/reconciliation.sql) | Core SQLite query with recursive Nov date spine, Meta purchase filtering, and overlap bounds. |
+| [Memo metrics SQL](sql/memo_metrics.sql) | Standalone SQLite query computing all memo counts, exclusions, USD totals, and paid-order bound (`59`). |
+| [Daily metrics SQL](sql/daily_metrics.sql) | Daily November SQLite query feeding the overlap-bounds chart and Black Friday diagnostics. |
 | [GA4 reconciliation SQL](sql/ga4_reconciliation.sql) | Standalone SQLite query reconciling `ga4_purchase_events.csv` against November NY order boundaries. |
-| [Generator](generate.py) | Deterministic dual-history simulator producing Run A, Run B, and SHA-256 verification metadata. |
+| [Chart renderer](render_charts.py) | SQL-driven SVG generator producing both charts in `assets/` with `--check` verification. |
+| [Generator](generate.py) | Deterministic dual-history simulator producing Run A (`59`), Run B (`331`), and SHA-256 metadata. |
 | [Verifier](verify.py) | Independent Python + SQLite verifier checking CSVs, SQL reconciliation, hidden keys, and `--manifest` hashes. |
 | [Verification manifest](data/verification.json) | Seed `202511` metadata and SHA-256 checksums for all five committed analyst CSVs. |
-| [Test suite](tests/test_reconciliation.py) | `unittest` suite covering SHA-256 hashes, all 3 SQL queries, edge cases, and end-to-end verification. |
+| [Test suite](tests/test_reconciliation.py) | `unittest` suite covering SHA-256 hashes, all SQL queries, edge cases, chart parity, and end-to-end verification. |
 | [CI workflow](.github/workflows/verify.yml) | GitHub Actions workflow testing Ubuntu (Python 3.11, 3.13) and Windows (Python 3.13). |
 
 ## Reproduce and Test
@@ -56,6 +77,7 @@ Requires Python 3.10+ (tested on 3.11 and 3.13) and SQLite 3.38+. On Windows, `r
 python -m pip install -r requirements.txt
 python generate.py --out case1-output --seed 202511
 python verify.py case1-output --manifest data/verification.json
+python render_charts.py --check
 python -m unittest discover -s tests -v
 ```
 

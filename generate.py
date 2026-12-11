@@ -161,9 +161,12 @@ def make_histories(orders, rng):
             if qualifies(touch, order) and rng.random() < 0.94:
                 google.append(touch)
     google_ids = {t.order for t in google}
+    seen_touches = set(touches)
     a, b = list(google), list(google)
     for day, group in by_day.items():
         rng.shuffle(group)
+        day_meta = []
+        selected = []
         for start in range(0, len(group), 2):
             if rng.random() >= 0.82:
                 continue
@@ -172,21 +175,42 @@ def make_histories(orders, rng):
             eligible = []
             for order in group[start:start + 2]:
                 touch = Touch(order.id, "Meta", campaign, kind, at)
-                touches.append(touch)
+                if touch not in seen_touches:
+                    seen_touches.add(touch)
+                    touches.append(touch)
                 if qualifies(touch, order):
                     eligible.append(touch)
             if not eligible:
                 continue
             if len(eligible) == 2 and rng.random() < 0.6:
-                # Same campaign and both report dates. Only one identity matches.
-                # Keep A arbitrary; pick a different overlap in B where feasible.
                 chosen = rng.choice(eligible)
-                a.append(chosen)
-                alternate = next((t for t in eligible if t.order in google_ids), chosen)
-                b.append(alternate if NOV <= day < DEC else chosen)
+                selected.append(chosen)
+                day_meta.append((chosen.campaign, chosen.kind, chosen.at))
             else:
-                a.extend(eligible)
-                b.extend(eligible)
+                selected.extend(eligible)
+                day_meta.extend((t.campaign, t.kind, t.at) for t in eligible)
+        if NOV <= day < DEC:
+            # Reassign compatible November Meta claims to hit low (Run A) and high (Run B) overlap
+            # without altering daily campaign/date aggregates or any analyst-facing export.
+            non_google = [o for o in group if o.id not in google_ids]
+            in_google = [o for o in group if o.id in google_ids]
+            low_orders = (non_google + in_google)[:len(day_meta)]
+            high_orders = (in_google + non_google)[:len(day_meta)]
+            for order, (campaign, kind, at) in zip(low_orders, day_meta):
+                touch = Touch(order.id, "Meta", campaign, kind, at)
+                if touch not in seen_touches:
+                    seen_touches.add(touch)
+                    touches.append(touch)
+                a.append(touch)
+            for order, (campaign, kind, at) in zip(high_orders, day_meta):
+                touch = Touch(order.id, "Meta", campaign, kind, at)
+                if touch not in seen_touches:
+                    seen_touches.add(touch)
+                    touches.append(touch)
+                b.append(touch)
+        else:
+            a.extend(selected)
+            b.extend(selected)
     return touches, {"A": a, "B": b}
 
 

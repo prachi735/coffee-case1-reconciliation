@@ -9,6 +9,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import generate
+import render_charts
 import verify
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -31,6 +32,10 @@ def load_csv_into_table(db: sqlite3.Connection, table: str, csv_path: Path) -> N
         )
 
 
+def load_views(db: sqlite3.Connection) -> None:
+    db.executescript((SQL_DIR / "order_classification.sql").read_text(encoding="utf-8"))
+
+
 def make_empty_reconciliation_db() -> sqlite3.Connection:
     db = sqlite3.connect(":memory:")
     db.execute(
@@ -39,6 +44,7 @@ def make_empty_reconciliation_db() -> sqlite3.Connection:
     db.execute('CREATE TABLE google ("Day", "Conversions", "Conversions (by conv. time)")')
     db.execute('CREATE TABLE impressions ("date_start", "action_type", "value")')
     db.execute('CREATE TABLE conversions ("date_start", "action_type", "value")')
+    load_views(db)
     return db
 
 
@@ -58,6 +64,7 @@ class TestCoffeeCase1(unittest.TestCase):
         load_csv_into_table(db, "google", ANALYST_DIR / "google_ads.csv")
         load_csv_into_table(db, "impressions", ANALYST_DIR / "meta_impression.csv")
         load_csv_into_table(db, "conversions", ANALYST_DIR / "meta_conversion.csv")
+        load_views(db)
         sql = (SQL_DIR / "reconciliation.sql").read_text(encoding="utf-8")
         cur = db.execute(sql)
         cols = [desc[0] for desc in cur.description]
@@ -89,6 +96,7 @@ class TestCoffeeCase1(unittest.TestCase):
         load_csv_into_table(db, "google", ANALYST_DIR / "google_ads.csv")
         load_csv_into_table(db, "impressions", ANALYST_DIR / "meta_impression.csv")
         load_csv_into_table(db, "conversions", ANALYST_DIR / "meta_conversion.csv")
+        load_views(db)
         sql = (SQL_DIR / "memo_metrics.sql").read_text(encoding="utf-8")
         cur = db.execute(sql)
         cols = [desc[0] for desc in cur.description]
@@ -115,6 +123,7 @@ class TestCoffeeCase1(unittest.TestCase):
             "aligned_gap": 107,
             "overlap_lower": 46,
             "overlap_upper": 331,
+            "paid_overlap_lower": 59,
         }
         self.assertEqual(metrics, expected)
         self.assertEqual(
@@ -126,10 +135,39 @@ class TestCoffeeCase1(unittest.TestCase):
             metrics["aligned_gap"],
         )
 
+    def test_daily_metrics_sql_against_committed_csvs(self) -> None:
+        db = sqlite3.connect(":memory:")
+        load_csv_into_table(db, "orders", ANALYST_DIR / "shopify_orders.csv")
+        load_csv_into_table(db, "google", ANALYST_DIR / "google_ads.csv")
+        load_csv_into_table(db, "impressions", ANALYST_DIR / "meta_impression.csv")
+        load_csv_into_table(db, "conversions", ANALYST_DIR / "meta_conversion.csv")
+        load_views(db)
+        sql = (SQL_DIR / "daily_metrics.sql").read_text(encoding="utf-8")
+        cur = db.execute(sql)
+        cols = [desc[0] for desc in cur.description]
+        rows = [dict(zip(cols, row)) for row in cur.fetchall()]
+        db.close()
+
+        self.assertEqual(len(rows), 30)
+        self.assertEqual(sum(r["recorded"] for r in rows), 909)
+        self.assertEqual(sum(r["paid"] for r in rows), 880)
+        self.assertEqual(sum(r["booked"] for r in rows), 790)
+        self.assertEqual(sum(r["g"] for r in rows), 564)
+        self.assertEqual(sum(r["m"] for r in rows), 333)
+        self.assertEqual(sum(r["overlap_lower"] for r in rows), 46)
+        self.assertEqual(sum(r["paid_overlap_lower"] for r in rows), 59)
+        self.assertEqual(sum(r["overlap_upper"] for r in rows), 331)
+
+        bf = next(r for r in rows if r["day"] == "2025-11-28")
+        self.assertEqual(bf["recorded"], 64)
+        self.assertEqual(bf["combined_claims"], 62)
+        self.assertEqual((bf["overlap_lower"], bf["overlap_upper"]), (0, 18))
+
     def test_ga4_reconciliation_sql_against_committed_csvs(self) -> None:
         db = sqlite3.connect(":memory:")
         load_csv_into_table(db, "orders", ANALYST_DIR / "shopify_orders.csv")
         load_csv_into_table(db, "ga4", ANALYST_DIR / "ga4_purchase_events.csv")
+        load_views(db)
         sql = (SQL_DIR / "ga4_reconciliation.sql").read_text(encoding="utf-8")
         cur = db.execute(sql)
         cols = [desc[0] for desc in cur.description]
@@ -235,16 +273,28 @@ class TestCoffeeCase1(unittest.TestCase):
             out_dir = Path(tmpdir) / "case1-output"
             generate.generate(out_dir, 202511)
             verify.verify(out_dir, manifest_path=DATA_DIR / "verification.json")
+            key_a = json.loads((out_dir / "answer_keys" / "A" / "truth.json").read_text(encoding="utf-8"))
+            key_b = json.loads((out_dir / "answer_keys" / "B" / "truth.json").read_text(encoding="utf-8"))
+            self.assertEqual(key_a["overlap"], 59)
+            self.assertEqual(key_b["overlap"], 331)
+            for key in (key_a, key_b):
+                self.assertEqual((key["boundary_in"], key["boundary_out"]), (97, 146))
 
     def test_verify_raises_friendly_error_on_non_run_directory(self) -> None:
         with self.assertRaises(FileNotFoundError) as ctx:
             verify.verify(DATA_DIR)
         self.assertIn("analyst/A", str(ctx.exception))
 
-    def test_svg_charts_are_valid_xml(self) -> None:
-        for name in ("reconciliation-waterfall.svg", "daily-overlap-bounds.svg"):
-            tree = ET.parse(ROOT / "assets" / name)
+    def test_svg_charts_match_sql_renderer_and_leak_no_hidden_keys(self) -> None:
+        rendered = render_charts.render_all(ANALYST_DIR, SQL_DIR)
+        for name, expected_svg in rendered.items():
+            svg_path = ROOT / "assets" / name
+            tree = ET.parse(svg_path)
             self.assertTrue(tree.getroot().tag.endswith("svg"))
+            actual_svg = svg_path.read_text(encoding="utf-8")
+            self.assertEqual(actual_svg, expected_svg)
+            for forbidden in ("inflow", "outflow", "Run A", "Run B"):
+                self.assertNotIn(forbidden, actual_svg)
 
 
 if __name__ == "__main__":

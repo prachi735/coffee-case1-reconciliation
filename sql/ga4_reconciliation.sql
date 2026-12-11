@@ -1,32 +1,11 @@
-WITH dedup_orders AS (
-    SELECT
-        Id,
-        "Created at",
-        Test,
-        "Paid at",
-        "Cancelled at",
-        "Fulfilled at",
-        ROW_NUMBER() OVER (
-            PARTITION BY Id
-            ORDER BY "Created at" DESC, "Paid at" DESC, "Cancelled at" DESC, "Fulfilled at" DESC
-        ) AS rn
-    FROM orders
-), nov_orders AS (
+-- Prerequisite: run sql/order_classification.sql to define the classified_orders view.
+WITH nov_orders AS (
     SELECT
         Id,
         "Paid at",
-        CASE
-            WHEN Test = '1' THEN 'test'
-            WHEN "Paid at" = '' THEN 'unpaid'
-            WHEN "Cancelled at" <> ''
-                 AND unixepoch("Cancelled at") - unixepoch("Created at") <= 86400
-                 AND ("Fulfilled at" = '' OR unixepoch("Cancelled at") < unixepoch("Fulfilled at"))
-                THEN 'early_cancellation'
-            ELSE 'booked'
-        END AS status_bucket
-    FROM dedup_orders
-    WHERE rn = 1
-      AND substr("Created at", 1, 10) BETWEEN '2025-11-01' AND '2025-11-30'
+        status_bucket
+    FROM classified_orders
+    WHERE day BETWEEN '2025-11-01' AND '2025-11-30'
 ), ga4_nov AS (
     SELECT transaction_id
     FROM ga4

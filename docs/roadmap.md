@@ -6,9 +6,9 @@ This repository implements **Case 1** of a three-part analytics engineering and 
 
 | Case | Title | Status | Core Question & Deliverables |
 | --- | --- | --- | --- |
-| **Case 1** | **Purchase Reconciliation Audit** | **Complete** | Why do Google Ads (`595`), Meta (`351`), and Shopify (`909` recorded / `790` booked) disagree in November 2025? Reconciles date-basis shift (`-49`), finance eligibility exclusions (`+119`), and GA4 first-party capture (`92.2%`), while bounding cross-platform overlap (`[46, 331]`) via dual-history verification. |
-| **Case 2** | **90-Day Payback & Cohort Economics** | Planned | When do customer acquisition cohorts reach contribution-margin payback after discounts, shipping, COGS, and post-purchase refunds? Builds a cohort ledger, retention curves, and LTV:CAC sensitivity tables grounded in order-level margin rules rather than platform ROAS. |
-| **Case 3** | **Marketing Mix Modeling vs. Ground-Truth Benchmark** | Planned | How closely do Bayesian/regularized MMM spend elasticities recover true incremental lift when evaluated against a known synthetic data-generating process and simulated geo-holdout experiments? Quantifies bias from adstock misspecification, seasonality, and collinearity. |
+| **Case 1** | **Purchase Reconciliation Audit** | **Scheduled: publishes 27 Dec 2026** | Reconciles November 2025 Google Ads (`595`), Meta (`351`), and Shopify (`909` recorded / `790` booked) orders across date-basis shift (`-49`), finance eligibility exclusions (`+119`), and GA4 first-party capture (`92.2%`), while bounding cross-platform overlap (`[46, 331]`) via dual-history verification (`59` vs. `331`). |
+| **Case 2** | **90-Day Payback by Acquisition Channel** | **Planned: 24 Jan 2027** | Asks whether each channel's new customers earn back their allocated acquisition spend within 90 days. Shows spend, cumulative contribution, and how far each channel is above or below spend—with channel rows summing to the blended total, unallocated spend kept visible, and customers whose channel or history is unknown flagged rather than forced into a channel. |
+| **Case 3** | **Scoring a Budget Shift with MMM** | **Planned: Feb 2027** | Runs MMM on the public Heusch 2026 generator to predict the revenue effect of a held-out budget move (for example, shifting 10% of prospecting spend between channels with total spend fixed), freezing that prediction before the reveal. Detailed design comes in February. |
 
 ## Case 1 v1.1 Data-Realism Enhancements
 

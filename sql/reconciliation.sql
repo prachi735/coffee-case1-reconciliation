@@ -1,42 +1,17 @@
+-- Prerequisite: run sql/order_classification.sql to define the classified_orders view.
 WITH RECURSIVE dates(day) AS (
     SELECT '2025-11-01'
     UNION ALL
     SELECT date(day, '+1 day')
     FROM dates
     WHERE day < '2025-11-30'
-), dedup_orders AS (
-    SELECT
-        Id,
-        "Created at",
-        Test,
-        "Paid at",
-        "Cancelled at",
-        "Fulfilled at",
-        ROW_NUMBER() OVER (
-            PARTITION BY Id
-            ORDER BY "Created at" DESC, "Paid at" DESC, "Cancelled at" DESC, "Fulfilled at" DESC
-        ) AS rn
-    FROM orders
 ), ledger AS (
     SELECT
-        substr("Created at", 1, 10) AS day,
+        day,
         count(*) AS recorded,
-        sum(
-            CASE
-                WHEN Test = '1'
-                  OR "Paid at" = ''
-                  OR (
-                      "Cancelled at" <> ''
-                      AND unixepoch("Cancelled at") - unixepoch("Created at") <= 86400
-                      AND ("Fulfilled at" = '' OR unixepoch("Cancelled at") < unixepoch("Fulfilled at"))
-                  )
-                THEN 0
-                ELSE 1
-            END
-        ) AS booked
-    FROM dedup_orders
-    WHERE rn = 1
-    GROUP BY substr("Created at", 1, 10)
+        sum(CASE WHEN status_bucket = 'booked' THEN 1 ELSE 0 END) AS booked
+    FROM classified_orders
+    GROUP BY day
 ), g AS (
     SELECT
         Day AS day,

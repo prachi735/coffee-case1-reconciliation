@@ -38,5 +38,8 @@ jobs:
       - name: Verify SQL reconciliation, hidden keys, and manifest SHA-256 hashes
         run: python verify.py case1-output --manifest data/verification.json
 
+      - name: Check SQL-generated SVG charts are up to date
+        run: python render_charts.py --check
+
       - name: Run unit and integration tests
         run: python -m unittest discover -s tests -v

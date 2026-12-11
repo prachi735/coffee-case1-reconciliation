@@ -30,33 +30,33 @@
   <rect x="380" y="75" width="12" height="12" rx="2" fill="#0284c7"/>
   <text x="398" y="85" class="font legend-text">Positive adjustment (eligibility exclusions)</text>
 
-  <!-- Gridlines (y = 362 - (val + 40) * 1.4) -->
+  <!-- Gridlines -->
   <g stroke="#e2e8f0" stroke-width="1">
-    <line x1="88" y1="110" x2="880" y2="110"/>
-    <line x1="88" y1="138" x2="880" y2="138"/>
-    <line x1="88" y1="166" x2="880" y2="166"/>
-    <line x1="88" y1="194" x2="880" y2="194"/>
-    <line x1="88" y1="222" x2="880" y2="222"/>
-    <line x1="88" y1="250" x2="880" y2="250"/>
-    <line x1="88" y1="278" x2="880" y2="278"/>
-    <line x1="88" y1="334" x2="880" y2="334"/>
     <line x1="88" y1="362" x2="880" y2="362"/>
+    <line x1="88" y1="334" x2="880" y2="334"/>
+    <line x1="88" y1="278" x2="880" y2="278"/>
+    <line x1="88" y1="250" x2="880" y2="250"/>
+    <line x1="88" y1="222" x2="880" y2="222"/>
+    <line x1="88" y1="194" x2="880" y2="194"/>
+    <line x1="88" y1="166" x2="880" y2="166"/>
+    <line x1="88" y1="138" x2="880" y2="138"/>
+    <line x1="88" y1="110" x2="880" y2="110"/>
   </g>
   <!-- Zero baseline -->
   <line x1="88" y1="306" x2="880" y2="306" stroke="#64748b" stroke-width="1.5"/>
 
   <!-- Y-axis labels -->
   <g class="font axis-label" text-anchor="end">
-    <text x="78" y="114">+140</text>
-    <text x="78" y="142">+120</text>
-    <text x="78" y="170">+100</text>
-    <text x="78" y="198">+80</text>
-    <text x="78" y="226">+60</text>
-    <text x="78" y="254">+40</text>
-    <text x="78" y="282">+20</text>
-    <text x="78" y="310">0</text>
-    <text x="78" y="338">-20</text>
     <text x="78" y="366">-40</text>
+    <text x="78" y="338">-20</text>
+    <text x="78" y="310">0</text>
+    <text x="78" y="282">+20</text>
+    <text x="78" y="254">+40</text>
+    <text x="78" y="226">+60</text>
+    <text x="78" y="198">+80</text>
+    <text x="78" y="170">+100</text>
+    <text x="78" y="142">+120</text>
+    <text x="78" y="114">+140</text>
   </g>
   <text x="26" y="236" class="font axis-label" text-anchor="middle" transform="rotate(-90 26 236)">Excess claims over orders</text>
 
@@ -67,22 +67,22 @@
     <line x1="645" y1="156.2" x2="725" y2="156.2"/>
   </g>
 
-  <!-- Bar 1: Raw Gap (+37) from 0 (306.0) to +37 (254.2) -->
+  <!-- Bar 1: Raw Gap -->
   <rect x="155" y="254.2" width="110" height="51.8" rx="4" fill="#334155"/>
-  <text x="210" y="244" class="font val-pos" text-anchor="middle">+37</text>
+  <text x="210" y="244.2" class="font val-pos" text-anchor="middle">+37</text>
 
-  <!-- Bar 2: Date-Basis Shift (-49) from +37 (254.2) down to -12 (322.8) -->
+  <!-- Bar 2: Date-Basis Shift -->
   <rect x="345" y="254.2" width="110" height="68.6" rx="4" fill="#dc2626"/>
-  <text x="400" y="343" class="font val-neg" text-anchor="middle">-49</text>
-  <text x="400" y="244" class="font bar-sub" text-anchor="middle">Subtotal after X: -12</text>
+  <text x="400" y="342.8" class="font val-neg" text-anchor="middle">-49</text>
+  <text x="400" y="244.2" class="font bar-sub" text-anchor="middle">Subtotal after X: -12</text>
 
-  <!-- Bar 3: Eligibility Exclusions (+119) from -12 (322.8) up to +107 (156.2) -->
+  <!-- Bar 3: Eligibility Exclusions -->
   <rect x="535" y="156.2" width="110" height="166.6" rx="4" fill="#0284c7"/>
-  <text x="590" y="146" class="font val-add" text-anchor="middle">+119</text>
+  <text x="590" y="146.2" class="font val-add" text-anchor="middle">+119</text>
 
-  <!-- Bar 4: Aligned Gap (+107) from 0 (306.0) to +107 (156.2) -->
+  <!-- Bar 4: Aligned Gap -->
   <rect x="725" y="156.2" width="110" height="149.8" rx="4" fill="#0f172a"/>
-  <text x="780" y="146" class="font val-pos" text-anchor="middle">+107</text>
+  <text x="780" y="146.2" class="font val-pos" text-anchor="middle">+107</text>
 
   <!-- X-axis category labels -->
   <g class="font" text-anchor="middle">
@@ -101,5 +101,5 @@
 
   <!-- Footer -->
   <line x1="40" y1="422" x2="880" y2="422" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="40" y="443" class="font footer">Reconciliation identity: Raw gap (+37) + Date-basis shift (-49) + Eligibility adjustment (+119) = Aligned gap (+107). Month-end flows: +97 inflow, -146 outflow.</text>
+  <text x="40" y="443" class="font footer">Reconciliation identity: Raw gap (+37) + Date-basis shift (-49) + Eligibility adjustment (+119) = Aligned gap (+107).</text>
 </svg>
